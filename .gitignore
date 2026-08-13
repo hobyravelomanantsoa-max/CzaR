@@ -9,10 +9,6 @@ export_credentials.cfg
 *.exe
 *.pck
 
-# Archives téléchargées (moteur, plugins) : pas du code source, trop lourdes
-*.zip
-*.7z
-
 # Démo fournie avec le plugin Terrain3D : sans rapport avec le jeu
 /addons/terrain_3d/demo/
 /demo/

@@ -1,0 +1,137 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://presentation/CameraRig.gd" id="1"]
+[ext_resource type="Script" path="res://presentation/TileVisualizer.gd" id="2"]
+[ext_resource type="Script" path="res://presentation/BuildCursor.gd" id="3"]
+[ext_resource type="Script" path="res://ui/HUD.gd" id="4"]
+[ext_resource type="Script" path="res://presentation/WalkerVisualizer.gd" id="5"]
+[ext_resource type="Script" path="res://presentation/TerrainSetup.gd" id="6"]
+[ext_resource type="Script" path="res://presentation/Vegetation.gd" id="7"]
+[ext_resource type="Script" path="res://ui/Minimap.gd" id="8"]
+[ext_resource type="Script" path="res://presentation/DayNightCycle.gd" id="9"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.38, 0.56, 0.82, 1)
+sky_horizon_color = Color(0.88, 0.8, 0.65, 1)
+ground_bottom_color = Color(0.35, 0.26, 0.18, 1)
+ground_horizon_color = Color(0.88, 0.8, 0.65, 1)
+sun_angle_max = 30.0
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+tonemap_mode = 2
+ssao_enabled = true
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Terrain" type="Terrain3D" parent="."]
+script = ExtResource("6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 10, 0)
+rotation_degrees = Vector3(-55, -35, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="DayNightCycle" type="Node3D" parent="."]
+script = ExtResource("9")
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("1")
+position = Vector3(64, 0, 64)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+
+[node name="TileVisualizer" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Vegetation" type="Node3D" parent="."]
+script = ExtResource("7")
+
+[node name="WalkerVisualizer" type="Node3D" parent="."]
+script = ExtResource("5")
+
+[node name="BuildCursor" type="Node3D" parent="."]
+script = ExtResource("3")
+camera_path = NodePath("../CameraRig/Camera3D")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4")
+
+[node name="Control" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Minimap" type="Control" parent="HUD/Control"]
+script = ExtResource("8")
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 176.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Control"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 220.0
+offset_bottom = 590.0
+
+[node name="RoadButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Route"
+
+[node name="HouseButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Maison"
+
+[node name="FarmButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Ferme"
+
+[node name="WellButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Puits"
+
+[node name="TempleButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Temple"
+
+[node name="BridgeButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Pont"
+
+[node name="MarketButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Marche"
+
+[node name="BulldozeButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Demolir"
+
+[node name="NoneButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Aucun"
+
+[node name="SaveButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Sauvegarder"
+
+[node name="LoadButton" type="Button" parent="HUD/Control/VBoxContainer"]
+text = "Charger"
+
+[node name="PopulationLabel" type="Label" parent="HUD/Control/VBoxContainer"]
+text = "Population : 0"
+
+[node name="TreasuryLabel" type="Label" parent="HUD/Control/VBoxContainer"]
+text = "Tresor : 1000"
+
+[node name="JobsLabel" type="Label" parent="HUD/Control/VBoxContainer"]
+text = "Emplois : 0 / 0"
+
+[node name="NotificationLabel" type="Label" parent="HUD/Control/VBoxContainer"]
+modulate = Color(1, 0.4, 0.4, 1)
+autowrap_mode = 2
+text = ""
+visible = false
